@@ -3,12 +3,12 @@ This is responsible for the representation of the chess board. Also it will dete
 """
 
 
-from numpy.matlib import piecewise
+# from numpy.matlib import piecewise
 
 
 class GameState():
-    
-    
+
+
     def __init__(self):
         # This is the representation of the chess board, the first char represents the color of the piece,
         #  the second char represents the type of the piece
@@ -34,7 +34,7 @@ class GameState():
         # We have made a dictionary of called move_function, inside which we have mapped the each letter with its own method
         # Using this helps in removing the uncessary if else statement required for each move decision
         # We have to use this way of doing this because there is no 'switch' statement in python.
-          
+
         self.white_to_move = True
         self.move_log = []
 
@@ -81,9 +81,9 @@ class GameState():
                 turn = self.board[r][c][0]
                 if (turn == 'w' and self.white_to_move) or (turn =='b' and not self.white_to_move):
                     piece = self.board[r][c][1]
-                    # We can simply check what the piece selected is and check mapped method with it 
-                    self.move_function[piece](r, c, moves) 
-                    # Look in the constructor for explanation 
+                    # We can simply check what the piece selected is and check mapped method with it
+                    self.move_function[piece](r, c, moves)
+                    # Look in the constructor for explanation
         return moves
 
 
@@ -100,15 +100,15 @@ class GameState():
                 if r == 6 and self.board[r-2][c] == '--': #This is a 2 sqaure pawn advance
                     moves.append(Move((r,c), (r-2, c), self.board))
 
-                    
-            if c-1 >= 0 and self.board[r-1][c-1][0] == 'b': 
+
+            if c-1 >= 0 and self.board[r-1][c-1][0] == 'b':
                 moves.append(Move((r,c), (r-1,c-1), self.board))
                 # These are capture check to the left a
                 # Also to make it such that it doesn't capture from left side of the board to the right side of the board
                 # if self.board[r-1][c-1][0] == 'b': # Check for enemy piece to capture to the left
 
 
-                
+
             if c+1 <= 7 and self.board[r-1][c+1][0] == 'b':
                 moves.append(Move((r,c), (r-1,c+1), self.board))
                 # check of enemy piece to capture to the right
@@ -116,7 +116,7 @@ class GameState():
                 # Combined both the if cases to together
 
 
-        # black moves 
+        # black moves
         else:
             if self.board[r+1][c] == '--':
                 moves.append(Move((r,c), (r+1, c), self.board))
@@ -124,20 +124,20 @@ class GameState():
                     moves.append(Move((r,c), (r+2, c), self.board))
 
 
-            # Black captures 
+            # Black captures
             if c+1 >= 0 and self.board[r + 1][c - 1][0] == 'w': #capture check to the left
                 moves.append(Move((r, c), (r + 1, c - 1), self.board))
 
             if c + 1 <= 7 and self.board[r + 1][c + 1][0] == 'w':
                 moves.append(Move((r, c), (r + 1, c + 1), self.board))
 
-        # Pawn promotion is pending 
+        # Pawn promotion is pending
         # En Passant is pending
-                
-                 
-                
-            
-                    
+
+
+
+
+
 
     '''
     Get all the rook moves for the Rook located at row, col, and add these moves to the list
@@ -145,7 +145,7 @@ class GameState():
 
     def get_rook_moves(self, r, c, moves):
         direction = ((-1, 0), (0,-1), (1, 0), (0, 1)) #Direction for rook -> up, left, down, right
-        enemy_color = "b" if self.white_to_move else "w" # to set whether the enemy color is black or white using ternary operator 
+        enemy_color = "b" if self.white_to_move else "w" # to set whether the enemy color is black or white using ternary operator
         for d in direction:
             for i in range(1, 8):
                 end_row = r + d[0]*i
@@ -167,7 +167,7 @@ class GameState():
     '''
 
     def get_knight_moves(self, r, c, moves):
-        knight_moves = ((-2,-1), (-2, 1), (-1,-2), (-1, 2), (1,-2), (1, 2), (2,-1), (2, 1)) # all possible direction for the knight to move at a time 
+        knight_moves = ((-2,-1), (-2, 1), (-1,-2), (-1, 2), (1,-2), (1, 2), (2,-1), (2, 1)) # all possible direction for the knight to move at a time
         ally_color = "w" if self.white_to_move else "b"
         for m in knight_moves: # No for loop to iterate through the chess board bcz at one point knight has fixed places it can go
             end_row = r + m[0]
@@ -176,12 +176,12 @@ class GameState():
                 end_piece = self.board[end_row][end_col]
                 if end_piece[0] != ally_color:
                     moves.append(Move((r, c), (end_row, end_col), self.board))
-            
-            
+
+
 
 
     '''
-    GEt all Bishop moves for the knight loacted at row, col and add these moves to the list 
+    GEt all Bishop moves for the knight loacted at row, col and add these moves to the list
     '''
 
     def get_bishop_moves(self, r, c, moves):
@@ -195,17 +195,17 @@ class GameState():
                     end_piece = self.board[end_row][end_col]
                     if end_piece == '--': # empty space valid move
                         moves.append(Move((r, c), (end_row, end_col), self.board))
-                    elif end_piece[0] == enemy_color: # enemy piece valid move 
+                    elif end_piece[0] == enemy_color: # enemy piece valid move
                         moves.append(Move((r,c), (end_row, end_col), self.board))
                         break
                     else: # friendly piece invalid move
                         break
                 else: # off board
                     break
-                    
-                        
-                        
-                        
+
+
+
+
     '''
     Get all Queen moves for the Queen located at row, col and add these moves to the list
     '''
@@ -213,8 +213,8 @@ class GameState():
     def get_queen_moves(self, r, c, moves):
         self.get_rook_moves(r, c, moves)
         self.get_bishop_moves(r, c, moves)
-        # A queens movement is the combination of Rooks and Bishops movement 
-        # so we don't need to make separate algo for queen movement 
+        # A queens movement is the combination of Rooks and Bishops movement
+        # so we don't need to make separate algo for queen movement
         # We simply call both rook and bishops movement
 
 
@@ -233,7 +233,7 @@ class GameState():
                 end_piece = self.board[end_row][end_col]
                 if end_piece[0] != ally_color: # not an ally piece (empty or enemy piece)
                     moves. append(Move((r, c), (end_row, end_col), self.board))
-        
+
 
 
 class Move():

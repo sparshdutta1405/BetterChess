@@ -46,7 +46,7 @@ def main():
     gs = ChessEngine.GameState()
     valid_moves = gs.get_valid_moves
     move_made = False #Flag variable for when a move is made, to make it such that valid_moves is only called once. Bcz its a expensive operation
-    
+
     # print(gs.board)
     # print(IMAGES.keys())
     load_images() # Only loading this once, before the while loop.
@@ -57,7 +57,7 @@ def main():
         for event in p.event.get():
             if event.type == p.QUIT:
                 running = False
-            #mouse handlers 
+            #mouse handlers
             elif event.type == p.MOUSEBUTTONDOWN:
                 location = p.mouse.get_pos() #This is the x&y coordinates of the mouse
                 print(location)
@@ -81,13 +81,13 @@ def main():
                         player_clicks = []
                     else:
                         player_clicks = [sq_selected]
-                    
+
             # key handlers
             elif event.type == p.KEYDOWN:
                 if event.key == p.K_z:# when "z" is pressed
                     gs.undo_move()
                     move_made = True
-                    
+
         if move_made:
             valid_moves = gs.get_valid_moves
             move_made = True
@@ -122,6 +122,8 @@ This function is here to draw all the pieces on the board. The order is importan
 We also put the piece on the draw_board function so the pieces are drawn on top of the board.
 This will only be called when the board is drawn and it will be called only once.
 '''
+
+
 def draw_pieces(screen, board):
     for row in range(DIMENSIONS):
         for column in range(DIMENSIONS):
