@@ -1,0 +1,12 @@
+{
+  "name": "betterchess",
+  "private": true,
+  "description": "Shortcuts so the website can be run from the project root (the app itself lives in web/).",
+  "scripts": {
+    "postinstall": "npm --prefix web install",
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "preview": "npm --prefix web run preview",
+    "test": "npm --prefix web test"
+  }
+}
